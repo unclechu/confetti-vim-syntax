@@ -1,0 +1,7 @@
+operators ! $ % & * + - . / : < = > ? @ ^ | ~
+operators **** /= .|. >>==<< <$> // /* ** <+> ?:
+mixed a/=b some.path some-variable 1+2 x^y ***foo foo***
+mixed -123 3.14159 .125
+quoted "**** /= .|."
+# comment // /*
+**** /=

@@ -14,12 +14,28 @@ scripts, and languages built on Confetti.
 - Comments beginning with `#`
 - Double-quoted and triple-quoted strings, including escapes
 - Braces and semicolons
-- Operator-looking arguments such as `+`, `==`, `&&`, and `||`
+- Operator-looking arguments made entirely of one or more characters from
+  `! $ % & * + - . / : < = > ? @ ^ | ~`, such as `****`, `/=`, `.|.`,
+  `//`, and `/*`
 - Numeric-looking arguments such as `42`, `7.5`, `.125`, `1_000`, and `3s`
 
 Confetti deliberately leaves the meaning of directive names and their arguments
 to the application. Accordingly, these are *syntax highlighting* rules, not a
-validator. Colors depend on the active Vim colorscheme.
+validator. Tokens mixing those symbols with other characters, such as
+`a/=b`, `some.path`, or `some-variable`, are not operators. `-123` and
+`3.14159` remain numeric-looking arguments. Only `#` begins a comment;
+`//` and `/*` are operators. Colors depend on the active Vim colorscheme.
+
+## Tests
+
+Run the operator-highlighting regression test with Vim installed:
+
+```sh
+sh tests/check.sh
+```
+
+The test checks arbitrary combinations, repeated symbols, numbers, embedded
+punctuation in words, strings, and comments using Vim’s actual syntax engine.
 
 ## Installation
 
